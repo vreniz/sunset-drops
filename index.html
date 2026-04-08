@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunset Drops — Business Case GMT 2026</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --black: #080808;
+            --y: #F5C800;
+            --yd: rgba(245, 200, 0, .12);
+            --yb: rgba(245, 200, 0, .25);
+            --w: #F0EBE0;
+            --g1: #141414;
+            --g2: #1C1C1C;
+            --g3: #252525;
+            --g4: #2E2E2E;
+            --r: #E84040;
+            --rd: rgba(232, 64, 64, .12);
+            --rb: rgba(232, 64, 64, .28);
+            --gr: #2ECC71;
+            --grd: rgba(46, 204, 113, .12);
+            --grb: rgba(46, 204, 113, .27);
+            --b: #4A9EFF;
+            --bd: rgba(74, 158, 255, .1);
+            --bb: rgba(74, 158, 255, .22);
+            --o: #FF8C42;
+            --od: rgba(255, 140, 66, .12);
+            --ob: rgba(255, 140, 66, .26);
+            --wm: rgba(240, 235, 224, .42);
+            --wd: rgba(240, 235, 224, .68);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--black);
+            color: var(--w);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            line-height: 1.65;
+            overflow-x: hidden
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: .5
+        }
+
+        ::-webkit-scrollbar {
+            width: 3px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(245, 200, 0, .3);
+            border-radius: 10px
+        }
+
+        /* ── PROGRESS ── */
+        #progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--y);
+            z-index: 500;
+            width: 0%;
+            transition: width .08s linear
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 3px;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 48px;
+            background: rgba(8, 8, 8, .92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--yb)
+        }
+
+        .nav-logo {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: .82rem;
+            letter-spacing: .05em;
+            color: var(--y)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: .68rem;
+            font-weight: 400;
+            letter-spacing: .1em;
+            text-transform: uppercase
+        }
+
+        .nav-links a {
+            color: var(--wm);
+            text-decoration: none;
+            transition: color .2s;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 2px
+        }
+
+        .nav-links a:hover {
+            color: var(--y);
+            border-bottom-color: var(--y)
+        }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 130px 60px 80px
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 200, 0, .065) 0%, transparent 70%);
+            top: 50%;
+            left: 62%;
+            transform: translate(-50%, -50%);
+            pointer-events: none
+        }
+
+        .hero-dots {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(245, 200, 0, .065) 1px, transparent 1px);
+            background-size: 46px 46px;
+            pointer-events: none
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--yd);
+            border: 1px solid var(--yb);
+            border-radius: 3px;
+            padding: 5px 14px;
+            font-size: .64rem;
+            font-weight: 600;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--y);
+            margin-bottom: 30px;
+            animation: fadeUp .55s ease both
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--y);
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .3;
+                transform: scale(.65)
+            }
+        }
+
+        .hero-h {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.8rem, 6.5vw, 6.2rem);
+            line-height: .92;
+            letter-spacing: -.028em;
+            margin-bottom: 24px;
+            animation: fadeUp .6s .06s ease both
+        }
+
+        .hero-h em {
+            color: var(--y);
+            font-style: normal;
+            display: block
+        }
+
+        .hero-p {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--wm);
+            max-width: 540px;
+            line-height: 1.72;
+            margin-bottom: 40px;
+            animation: fadeUp .65s .12s ease both
+        }
+
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 40px;
+            animation: fadeUp .7s .18s ease both
+        }
+
+        .pill {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--g2);
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: 2px;
+            padding: 7px 14px;
+            font-size: .74rem;
+            color: var(--wd)
+        }
+
+        .pdot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--y);
+            flex-shrink: 0
+        }
+
+        .pdot.r {
+            background: var(--r)
+        }
+
+        .pdot.g {
+            background: var(--gr)
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--y);
+            color: var(--black);
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .85rem;
+            padding: 15px 28px;
+            border-radius: 3px;
+            text-decoration: none;
+            transition: transform .2s, box-shadow .2s;
+            animation: fadeUp .7s .24s ease both;
+            cursor: pointer;
+            border: none
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 36px rgba(245, 200, 0, .22)
+        }
+
+        .hero-corner {
+            position: absolute;
+            bottom: 28px;
+            right: 48px;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 7rem;
+            font-weight: 900;
+            color: rgba(245, 200, 0, .038);
+            line-height: 1;
+            user-select: none;
+            pointer-events: none
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ── DIVIDER ── */
+        .divider {
+            border: none;
+            border-top: 1px solid rgba(245, 200, 0, .09);
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        /* ── SECTION ── */
+        section {
+            padding: 88px 60px 72px;
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        .s-tag {
+            font-size: .62rem;
+            font-weight: 600;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--y);
+            margin-bottom: 9px
+        }
+
+        .s-tag.r {
+            color: var(--r)
+        }
+
+        .s-tag.g {
+            color: var(--gr)
+        }
+
+        .s-tag.b {
+            color: var(--b)
+        }
+
+        .s-h {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+            line-height: 1.1;
+            letter-spacing: -.02em;
+            margin-bottom: 12px
+        }
+
+        .s-p {
+            font-size: .92rem;
+            color: var(--wm);
+            max-width: 620px;
+            line-height: 1.72;
+            margin-bottom: 36px
+        }
+
+        /* ── STAT ROW ── */
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(255, 255, 255, .04);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 32px
+        }
+
+        .stat-box {
+            background: var(--g2);
+            padding: 24px 16px;
+            text-align: center;
+            transition: background .2s
+        }
+
+        .stat-box:hover {
+            background: var(--g3)
+        }
+
+        .stat-n {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 2.1rem;
+            line-height: 1;
+            margin-bottom: 5px
+        }
+
+        .stat-l {
+            font-size: .7rem;
+            color: var(--wm);
+            line-height: 1.45
+        }
+
+        .cr {
+            color: var(--r)
+        }
+
+        .cg {
+            color: var(--gr)
+        }
+
+        .cy {
+            color: var(--y)
+        }
+
+        .cb {
+            color: var(--b)
+        }
+
+        /* ── CARDS ── */
+        .g3c {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 20px
+        }
+
+        .g2c {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px
+        }
+
+        .g4c {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px
+        }
+
+        .card {
+            background: var(--g2);
+            border: 1px solid rgba(255, 255, 255, .055);
+            border-radius: 9px;
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            transition: transform .2s, border-color .2s
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(245, 200, 0, .18)
+        }
+
+        .card.y::before,
+        .card.r::before,
+        .card.g::before,
+        .card.b::before,
+        .card.o::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px
+        }
+
+        .card.y::before {
+            background: var(--y)
+        }
+
+        .card.r::before {
+            background: var(--r)
+        }
+
+        .card.g::before {
+            background: var(--gr)
+        }
+
+        .card.b::before {
+            background: var(--b)
+        }
+
+        .card.o::before {
+            background: var(--o)
+        }
+
+        .c-label {
+            font-size: .59rem;
+            font-weight: 600;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            color: var(--wm);
+            margin-bottom: 5px
+        }
+
+        .c-big {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 1.7rem;
+            line-height: 1;
+            margin-bottom: 5px
+        }
+
+        .c-title {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .82rem;
+            margin-bottom: 8px;
+            line-height: 1.3
+        }
+
+        .c-body {
+            font-size: .8rem;
+            color: var(--wd);
+            line-height: 1.65
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: .6rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 2px;
+            margin: 3px 2px 0
+        }
+
+        .tag-y {
+            background: var(--yd);
+            color: var(--y);
+            border: 1px solid var(--yb)
+        }
+
+        .tag-r {
+            background: var(--rd);
+            color: var(--r);
+            border: 1px solid var(--rb)
+        }
+
+        .tag-g {
+            background: var(--grd);
+            color: var(--gr);
+            border: 1px solid var(--grb)
+        }
+
+        .tag-b {
+            background: var(--bd);
+            color: var(--b);
+            border: 1px solid var(--bb)
+        }
+
+        .tag-o {
+            background: var(--od);
+            color: var(--o);
+            border: 1px solid var(--ob)
+        }
+
+        /* ══ INTERACTIVE FORMULA BOX ══ */
+        .fbox {
+            background: var(--g1);
+            border: 1px solid rgba(255, 255, 255, .055);
+            border-left: 3px solid var(--y);
+            border-radius: 0 8px 8px 0;
+            overflow: hidden;
+            margin: 16px 0
+        }
+
+        .fbox.r {
+            border-left-color: var(--r)
+        }
+
+        .fbox.g {
+            border-left-color: var(--gr)
+        }
+
+        .fbox.b {
+            border-left-color: var(--b)
+        }
+
+        .fbox-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 18px;
+            cursor: pointer;
+            transition: background .15s;
+            user-select: none
+        }
+
+        .fbox-head:hover {
+            background: rgba(255, 255, 255, .025)
+        }
+
+        .fbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .fbox-icon {
+            font-size: 1rem;
+            flex-shrink: 0
+        }
+
+        .fbox-title {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .76rem;
+            color: var(--y)
+        }
+
+        .fbox.r .fbox-title {
+            color: var(--r)
+        }
+
+        .fbox.g .fbox-title {
+            color: var(--gr)
+        }
+
+        .fbox.b .fbox-title {
+            color: var(--b)
+        }
+
+        .fbox-badge {
+            font-size: .58rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 100px;
+            background: var(--yd);
+            color: var(--y)
+        }
+
+        .fbox.r .fbox-badge {
+            background: var(--rd);
+            color: var(--r)
+        }
+
+        .fbox-chevron {
+            font-size: .9rem;
+            color: var(--wm);
+            transition: transform .25s;
+            flex-shrink: 0
+        }
+
+        .fbox-chevron.open {
+            transform: rotate(180deg)
+        }
+
+        .fbox-body {
+            display: none;
+            padding: 4px 18px 18px;
+            border-top: 1px solid rgba(255, 255, 255, .04)
+        }
+
+        .fbox-body.open {
+            display: block
+        }
+
+        .fbox-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px
+        }
+
+        .fstep {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 8px 10px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, .02)
+        }
+
+        .fstep-num {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .7rem;
+            color: var(--y);
+            background: var(--yd);
+            border: 1px solid var(--yb);
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0
+        }
+
+        .fstep.r .fstep-num {
+            color: var(--r);
+            background: var(--rd);
+            border-color: var(--rb)
+        }
+
+        .fstep.g .fstep-num {
+            color: var(--gr);
+            background: var(--grd);
+            border-color: var(--grb)
+        }
+
+        .fstep-text {
+            font-size: .8rem;
+            color: var(--wd);
+            line-height: 1.6
+        }
+
+        .fstep-text strong {
+            color: var(--w)
+        }
+
+        .fstep-text code {
+            font-family: 'Courier New', monospace;
+            background: rgba(255, 255, 255, .06);
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: .78rem;
+            color: var(--y)
+        }
+
+        .fbox-result {
+            background: var(--yd);
+            border: 1px solid var(--yb);
+            border-radius: 6px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .fbox-result.r {
+            background: var(--rd);
+            border-color: var(--rb)
+        }
+
+        .fbox-result.g {
+            background: var(--grd);
+            border-color: var(--grb)
+        }
+
+        .fbox-result-label {
+            font-size: .78rem;
+            color: var(--wd)
+        }
+
+        .fbox-result-val {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--y)
+        }
+
+        .fbox-result.r .fbox-result-val {
+            color: var(--r)
+        }
+
+        .fbox-result.g .fbox-result-val {
+            color: var(--gr)
+        }
+
+        .explain-box {
+            background: rgba(74, 158, 255, .06);
+            border: 1px solid rgba(74, 158, 255, .14);
+            border-radius: 6px;
+            padding: 11px 14px;
+            margin-top: 10px;
+            font-size: .8rem;
+            color: rgba(74, 158, 255, .88);
+            line-height: 1.65;
+            font-style: italic
+        }
+
+        .explain-box strong {
+            color: var(--b);
+            font-style: normal
+        }
+
+        /* ══ INTERACTIVE CALCULATOR ══ */
+        .calc {
+            background: var(--g2);
+            border: 1px solid rgba(255, 255, 255, .055);
+            border-radius: 9px;
+            padding: 22px;
+            margin: 16px 0
+        }
+
+        .calc-title {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .8rem;
+            color: var(--y);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .calc-title::after {
+            content: '— interactivo';
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: .7rem;
+            color: var(--wm)
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 16px
+        }
+
+        .calc-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px
+        }
+
+        .calc-lbl {
+            font-size: .72rem;
+            color: var(--wd);
+            font-weight: 500
+        }
+
+        .calc-lbl span {
+            color: var(--wm);
+            font-weight: 400
+        }
+
+        .calc-row-inp {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .inp {
+            background: var(--g3);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 5px;
+            padding: 8px 12px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .88rem;
+            color: var(--y);
+            width: 100%;
+            outline: none;
+            transition: border-color .2s
+        }
+
+        .inp:focus {
+            border-color: var(--y)
+        }
+
+        .inp-unit {
+            font-size: .72rem;
+            color: var(--wm);
+            white-space: nowrap
+        }
+
+        .calc-out {
+            background: var(--yd);
+            border: 1px solid var(--yb);
+            border-radius: 7px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .calc-out.g {
+            background: var(--grd);
+            border-color: var(--grb)
+        }
+
+        .calc-out.r {
+            background: var(--rd);
+            border-color: var(--rb)
+        }
+
+        .calc-out-label {
+            font-size: .78rem;
+            color: var(--wd)
+        }
+
+        .calc-out-val {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--y)
+        }
+
+        .calc-out.g .calc-out-val {
+            color: var(--gr)
+        }
+
+        .calc-out.r .calc-out-val {
+            color: var(--r)
+        }
+
+        .calc-note {
+            font-size: .72rem;
+            color: var(--wm);
+            margin-top: 8px;
+            line-height: 1.5
+        }
+
+        /* ── SCENARIO ROW ── */
+        .scene-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 20px 0
+        }
+
+        .scene {
+            border-radius: 9px;
+            padding: 20px;
+            position: relative
+        }
+
+        .scene.bad {
+            background: var(--rd);
+            border: 1px solid var(--rb)
+        }
+
+        .scene.mid {
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .07)
+        }
+
+        .scene.win {
+            background: var(--grd);
+            border: 2px solid var(--gr)
+        }
+
+        .scene-badge {
+            position: absolute;
+            top: -10px;
+            right: 12px;
+            background: var(--gr);
+            color: var(--black);
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .52rem;
+            letter-spacing: .08em;
+            padding: 3px 9px;
+            border-radius: 100px
+        }
+
+        .scene-tag {
+            font-size: .58rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 6px
+        }
+
+        .scene.bad .scene-tag {
+            color: var(--r)
+        }
+
+        .scene.mid .scene-tag {
+            color: var(--wm)
+        }
+
+        .scene.win .scene-tag {
+            color: var(--gr)
+        }
+
+        .scene-val {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: 1.75rem;
+            line-height: 1;
+            margin-bottom: 5px
+        }
+
+        .scene.bad .scene-val {
+            color: var(--r)
+        }
+
+        .scene.mid .scene-val {
+            color: var(--wd)
+        }
+
+        .scene.win .scene-val {
+            color: var(--gr)
+        }
+
+        .scene-desc {
+            font-size: .76rem;
+            color: var(--wd);
+            line-height: 1.55
+        }
+
+        /* ── BAR CHART ── */
+        .chart-wrap {
+            background: var(--g2);
+            border: 1px solid rgba(255, 255, 255, .055);
+            border-radius: 9px;
+            padding: 24px;
+            margin: 16px 0
+        }
+
+        .chart-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .chart-title {
+            font-size: .65rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--wm)
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .leg {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .65rem;
+            color: var(--wm)
+        }
+
+        .leg-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px
+        }
+
+        .bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 160px
+        }
+
+        .bg {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            height: 100%;
+            justify-content: flex-end;
+            gap: 4px;
+            cursor: default;
+            transition: opacity .15s
+        }
+
+        .bg:hover {
+            opacity: .8
+        }
+
+        .bv {
+            font-size: .62rem;
+            font-weight: 600;
+            text-align: center
+        }
+
+        .b {
+            width: 100%;
+            border-radius: 3px 3px 0 0;
+            min-height: 3px
+        }
+
+        .bl {
+            font-size: .58rem;
+            color: var(--wm);
+            text-align: center;
+            white-space: nowrap
+        }
+
+        /* ── COMPARISON TABLE ── */
+        .cmp {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .8rem;
+            margin: 16px 0
+        }
+
+        .cmp th {
+            padding: 9px 12px;
+            text-align: left;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .58rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--wm);
+            border-bottom: 1px solid rgba(255, 255, 255, .06)
+        }
+
+        .cmp td {
+            padding: 11px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, .03);
+            color: var(--wd);
+            vertical-align: top;
+            transition: background .15s
+        }
+
+        .cmp tr:hover td {
+            background: rgba(255, 255, 255, .015)
+        }
+
+        .cmp .rl {
+            font-weight: 500;
+            color: var(--w);
+            font-size: .78rem
+        }
+
+        .cw {
+            background: var(--grd);
+            color: var(--gr);
+            font-weight: 500
+        }
+
+        .cl {
+            background: var(--rd);
+            color: var(--r)
+        }
+
+        /* ── COST BREAKDOWN ── */
+        .cost-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0
+        }
+
+        .cost-card {
+            background: var(--g2);
+            border: 1px solid rgba(255, 255, 255, .055);
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+            transition: transform .2s, border-color .2s
+        }
+
+        .cost-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--yb)
+        }
+
+        .cost-ico {
+            font-size: 1.3rem;
+            margin-bottom: 8px
+        }
+
+        .cost-val {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--y);
+            margin-bottom: 3px
+        }
+
+        .cost-name {
+            font-size: .62rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--wm);
+            margin-bottom: 7px
+        }
+
+        .cost-desc {
+            font-size: .74rem;
+            color: var(--wd);
+            line-height: 1.55
+        }
+
+        /* ── PILLAR CARDS ── */
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0
+        }
+
+        .pillar {
+            background: var(--g2);
+            border: 1px solid rgba(255, 255, 255, .055);
+            border-radius: 9px;
+            padding: 18px 20px;
+            display: flex;
+            gap: 14px;
+            transition: transform .2s, border-color .2s
+        }
+
+        .pillar:hover {
+            transform: translateY(-2px);
+            border-color: var(--yb)
+        }
+
+        .pillar-num {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: rgba(245, 200, 0, .15);
+            line-height: 1;
+            flex-shrink: 0
+        }
+
+        .pillar-t {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .78rem;
+            margin-bottom: 6px;
+            line-height: 1.3
+        }
+
+        .pillar-b {
+            font-size: .76rem;
+            color: var(--wd);
+            line-height: 1.6
+        }
+
+        /* ── TIMELINE ── */
+        .tl {
+            position: relative;
+            padding-left: 20px;
+            margin: 16px 0
+        }
+
+        .tl::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--y), rgba(245, 200, 0, .06))
+        }
+
+        .tl-item {
+            position: relative;
+            padding: 0 0 24px 20px
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 4px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--y);
+            border: 2px solid var(--black)
+        }
+
+        .tl-yr {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .7rem;
+            color: var(--y);
+            margin-bottom: 3px
+        }
+
+        .tl-t {
+            font-weight: 500;
+            font-size: .88rem;
+            margin-bottom: 3px
+        }
+
+        .tl-b {
+            font-size: .78rem;
+            color: var(--wm);
+            line-height: 1.6
+        }
+
+        /* ── RISK ── */
+        .risk {
+            background: var(--g2);
+            border: 1px solid rgba(255, 255, 255, .055);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            display: grid;
+            grid-template-columns: 170px 1fr 190px;
+            gap: 16px;
+            align-items: center;
+            transition: background .2s
+        }
+
+        .risk:hover {
+            background: var(--g3)
+        }
+
+        .risk-n {
+            font-weight: 500;
+            font-size: .83rem
+        }
+
+        .rbar {
+            height: 5px;
+            background: rgba(255, 255, 255, .07);
+            border-radius: 100px;
+            overflow: hidden
+        }
+
+        .rfill {
+            height: 100%;
+            border-radius: 100px
+        }
+
+        .rfill.h {
+            background: var(--r)
+        }
+
+        .rfill.m {
+            background: var(--o)
+        }
+
+        .rfill.l {
+            background: var(--gr)
+        }
+
+        .risk-m {
+            font-size: .74rem;
+            color: var(--wm);
+            line-height: 1.5
+        }
+
+        /* ── STAR ── */
+        .star-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 28px
+        }
+
+        .star-card {
+            background: var(--g2);
+            border: 1px solid rgba(255, 255, 255, .055);
+            border-radius: 9px;
+            padding: 22px;
+            transition: transform .2s, border-color .2s
+        }
+
+        .star-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--yb)
+        }
+
+        .star-letter {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: 2.8rem;
+            color: var(--y);
+            line-height: 1;
+            margin-bottom: 5px
+        }
+
+        .star-sub {
+            font-size: .6rem;
+            font-weight: 600;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            color: var(--wm);
+            margin-bottom: 10px
+        }
+
+        .star-body {
+            font-size: .81rem;
+            color: var(--wd);
+            line-height: 1.68;
+            font-style: italic
+        }
+
+        /* ── REC BOX ── */
+        .rec {
+            background: var(--y);
+            color: var(--black);
+            border-radius: 9px;
+            padding: 34px;
+            margin-bottom: 18px
+        }
+
+        .rec-t {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.2rem, 2.3vw, 1.85rem);
+            line-height: 1.1;
+            margin-bottom: 12px
+        }
+
+        .rec-b {
+            font-size: .88rem;
+            line-height: 1.7;
+            color: rgba(0, 0, 0, .72)
+        }
+
+        .rec-pts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px
+        }
+
+        .rec-pt {
+            background: rgba(0, 0, 0, .1);
+            border-radius: 6px;
+            padding: 12px 14px;
+            font-size: .78rem;
+            line-height: 1.55;
+            color: rgba(0, 0, 0, .8)
+        }
+
+        .rec-pt strong {
+            display: block;
+            font-size: .58rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            opacity: .55;
+            margin-bottom: 3px
+        }
+
+        /* ── REVEAL ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .6s ease, transform .6s ease
+        }
+
+        .reveal.v {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .reveal.d1 {
+            transition-delay: .08s
+        }
+
+        .reveal.d2 {
+            transition-delay: .16s
+        }
+
+        .reveal.d3 {
+            transition-delay: .24s
+        }
+
+        .reveal.d4 {
+            transition-delay: .32s
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, .04);
+            padding: 24px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: .7rem;
+            color: var(--wm)
+        }
+
+        footer strong {
+            color: var(--y);
+            font-weight: 500
+        }
+
+        /* ── STEPS VISUAL ── */
+        .method-steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 20px 0
+        }
+
+        .method-step {
+            background: var(--g2);
+            border: 1px solid rgba(255, 255, 255, .055);
+            border-radius: 8px;
+            padding: 16px 14px;
+            text-align: center;
+            position: relative;
+            transition: transform .2s, border-color .2s
+        }
+
+        .method-step:hover {
+            transform: translateY(-2px);
+            border-color: var(--yb)
+        }
+
+        .method-step::after {
+            content: '→';
+            position: absolute;
+            right: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: .8rem;
+            color: var(--yb);
+            z-index: 1
+        }
+
+        .method-step:last-child::after {
+            display: none
+        }
+
+        .method-num {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--y);
+            margin-bottom: 5px
+        }
+
+        .method-name {
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+            color: var(--w);
+            margin-bottom: 4px
+        }
+
+        .method-desc {
+            font-size: .64rem;
+            color: var(--wm);
+            line-height: 1.4
+        }
+
+        /* ── ERROR CARDS ── */
+        .error-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 16px 0
+        }
+
+        .ec {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            border-radius: 6px;
+            padding: 12px 14px
+        }
+
+        .ec.err {
+            background: var(--rd);
+            border: 1px solid var(--rb)
+        }
+
+        .ec.fix {
+            background: var(--grd);
+            border: 1px solid var(--grb)
+        }
+
+        .ec-num {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            line-height: 1;
+            flex-shrink: 0
+        }
+
+        .ec.err .ec-num {
+            color: var(--r)
+        }
+
+        .ec.fix .ec-num {
+            color: var(--gr)
+        }
+
+        .ec-t {
+            font-weight: 600;
+            font-size: .76rem;
+            margin-bottom: 3px
+        }
+
+        .ec.err .ec-t {
+            color: var(--r)
+        }
+
+        .ec.fix .ec-t {
+            color: var(--gr)
+        }
+
+        .ec-b {
+            font-size: .74rem;
+            color: var(--wd);
+            line-height: 1.5
+        }
+
+        /* ── TECH CARDS ── */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0
+        }
+
+        .tech-card {
+            background: rgba(74, 158, 255, .06);
+            border: 1px solid rgba(74, 158, 255, .14);
+            border-radius: 8px;
+            padding: 18px;
+            transition: transform .2s
+        }
+
+        .tech-card:hover {
+            transform: translateY(-2px)
+        }
+
+        .tech-t {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: .78rem;
+            color: var(--b);
+            margin-bottom: 7px
+        }
+
+        .tech-b {
+            font-size: .76rem;
+            color: var(--wd);
+            line-height: 1.6
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:768px) {
+            nav {
+                padding: 12px 20px
+            }
+
+            .nav-links {
+                display: none
+            }
+
+            #hero,
+            section {
+                padding-left: 20px;
+                padding-right: 20px
+            }
+
+            .g3c,
+            .g2c,
+            .g4c,
+            .star-grid,
+            .pillar-grid,
+            .cost-grid,
+            .rec-pts,
+            .scene-row,
+            .tech-grid,
+            .error-grid,
+            .method-steps {
+                grid-template-columns: 1fr
+            }
+
+            .stat-row {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .risk {
+                grid-template-columns: 1fr
+            }
+
+            .calc-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="progress"></div>
+
+    <!-- ═══════════ NAV ═══════════ -->
+    <nav>
+        <div class="nav-logo">SUNSET DROPS — GMT 2026</div>
+        <div class="nav-links">
+            <a href="#metodo">Método</a>
+            <a href="#diagnostico">Diagnóstico</a>
+            <a href="#financiero">Financiero</a>
+            <a href="#estrategia">Estrategia</a>
+            <a href="#recomendacion">Decisión</a>
+        </div>
+    </nav>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <div id="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-dots"></div>
+        <div class="hero-inner">
+            <div class="eyebrow">
+                <div class="pulse-dot"></div>Business Case · GMT 2026 · Análisis Estratégico Integral
+            </div>
+            <h1 class="hero-h">RENOVAR<em>SUNSET DROPS</em></h1>
+            <p class="hero-p">¿Invertir <strong style="color:var(--y)">$6M/año para revitalizar</strong> la marca,<br>o
+                venderla hoy por <strong style="color:var(--r)">$20M</strong>? — Aquí está el análisis completo con cada
+                cálculo explicado paso a paso.</p>
+            <div class="hero-pills">
+                <div class="pill">
+                    <div class="pdot r"></div>Ventas cayeron −60% en 5 años
+                </div>
+                <div class="pill">
+                    <div class="pdot r"></div>Market share: 10% → 4%
+                </div>
+                <div class="pill">
+                    <div class="pdot"></div>Mercado RTD crece 7.5%/año global
+                </div>
+                <div class="pill">
+                    <div class="pdot g"></div>Planta al 60% — sin necesidad de CAPEX
+                </div>
+                <div class="pill">
+                    <div class="pdot"></div>Break-even proyectado: Año 3
+                </div>
+            </div>
+            <a href="#metodo" class="hero-cta">Ver análisis completo →</a>
+        </div>
+        <div class="hero-corner">SD</div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ═══════════ MÉTODO GMT ═══════════ -->
+    <section id="metodo">
+        <div class="s-tag reveal">Antes de todo — Cómo abordar el caso (Guía GMT)</div>
+        <h2 class="s-h reveal">Los 5 pasos y la metodología STAR</h2>
+        <p class="s-p reveal">La guía GMT exige seguir esta lógica. Cada sección de esta página corresponde a un paso.
+            Primero: ¿qué nos pide exactamente el caso?</p>
+
+        <div class="method-steps reveal d1">
+            <div class="method-step" onclick="location.href='#metodo'">
+                <a href="#diagnostico"></a>
+                <div class="method-num">1</div>
+                <div class="method-name">Clarifica</div>
+                <div class="method-desc">¿Qué decisión exacta hay que tomar?</div>
+            </div>
+            <div class="method-step" onclick="location.href='#diagnostico'">
+                <div class="method-num">2</div>
+                <div class="method-name">Hipótesis</div>
+                <div class="method-desc">¿Qué creemos que está pasando?</div>
+            </div>
+            <div class="method-step" onclick="location.href='#diagnostico'">
+                <div class="method-num">3</div>
+                <div class="method-name">Variables</div>
+                <div class="method-desc">Los 3 factores más decisivos</div>
+            </div>
+            <div class="method-step" onclick="location.href='#financiero'">
+                <div class="method-num">4</div>
+                <div class="method-name">Cuantifica</div>
+                <div class="method-desc">Números reales del enunciado</div>
+            </div>
+            <div class="method-step" onclick="location.href='#recomendacion'">
+                <div class="method-num">5</div>
+                <div class="method-name">Recomienda</div>
+                <div class="method-desc">Una sola decisión clara</div>
+            </div>
+        </div>
+
+        <!-- PASO 1: OBJETIVO -->
+        <div class="fbox reveal d2">
+            <div class="fbox-head" onclick="toggle(this)">
+                <div class="fbox-label"><span class="fbox-icon">🎯</span><span class="fbox-title">PASO 1 — Clarifica el
+                        objetivo exacto</span><span class="fbox-badge">Haz clic para ver</span></div>
+                <span class="fbox-chevron">▾</span>
+            </div>
+            <div class="fbox-body">
+                <div class="fbox-steps">
+                    <div class="fstep">
+                        <div class="fstep-num">1</div>
+                        <div class="fstep-text"><strong>Lo que dice el caso:</strong> "Determinar si la alta dirección
+                            debería continuar invirtiendo en Sunset Drops o vender la marca a otro competidor."</div>
+                    </div>
+                    <div class="fstep">
+                        <div class="fstep-num">2</div>
+                        <div class="fstep-text"><strong>Lo que no dice (pero es clave):</strong> No es "salvar la marca"
+                            ni "mejorar la imagen". Es una decisión financiera y estratégica pura: ¿cuál opción genera
+                            más valor para la empresa?</div>
+                    </div>
+                    <div class="fstep">
+                        <div class="fstep-num">3</div>
+                        <div class="fstep-text"><strong>Nuestra postura desde el inicio:</strong> REVITALIZAR. Abrimos y
+                            cerramos con esta decisión. Sin ambigüedad.</div>
+                    </div>
+                </div>
+                <div class="explain-box"><strong>¿Por qué clarificar esto importa?</strong> Si no defines bien la
+                    pregunta, puedes terminar analizando cosas que no piden. El caso pide una decisión de negocio —
+                    vender o invertir — y eso es lo que respondemos.</div>
+            </div>
+        </div>
+
+        <!-- ERRORES COMUNES -->
+    </section>
+
+    <hr class="divider">
+
+    <!-- ═══════════ DIAGNÓSTICO ═══════════ -->
+    <section id="diagnostico">
+        <div class="s-tag r reveal">01 — Diagnóstico · Pasos 2 y 3: hipótesis y variables clave</div>
+        <h2 class="s-h reveal">¿Qué está pasando y por qué?</h2>
+        <p class="s-p reveal">Antes de ver los números financieros, entendemos el problema. Cruzamos los 4 roles del
+            caso e identificamos 3 causas raíz.</p>
+
+        <div class="stat-row reveal d1">
+            <div class="stat-box">
+                <div class="stat-n cr">−60%</div>
+                <div class="stat-l">Ventas en 5 años<br>$50M → $20M · Rol B</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-n cr">−15pp</div>
+                <div class="stat-l">Brand recall<br>35% → 20% · Rol A</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-n cr">0.5%</div>
+                <div class="stat-l">Engagement IG<br>vs 1.8% industria · Rol A</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-n cr">3%</div>
+                <div class="stat-l">Tasa de defectos<br>vs 1% industria · Rol D</div>
+            </div>
+        </div>
+
+        <!-- HIPÓTESIS INTERACTIVA -->
+        <div class="fbox reveal d2">
+            <div class="fbox-head" onclick="toggle(this)">
+                <div class="fbox-label"><span class="fbox-icon">💡</span><span class="fbox-title">PASO 2 — Hipótesis
+                        central: ¿el problema es el mercado o Sunset Drops?</span><span class="fbox-badge">Fórmula
+                        lógica</span></div>
+                <span class="fbox-chevron">▾</span>
+            </div>
+            <div class="fbox-body">
+                <div class="fbox-steps">
+                    <div class="fstep">
+                        <div class="fstep-num">1</div>
+                        <div class="fstep-text"><strong>Dato del Rol A:</strong> El mercado RTD global crece
+                            <code>+7.5%/año</code>
+                        </div>
+                    </div>
+                    <div class="fstep">
+                        <div class="fstep-num">2</div>
+                        <div class="fstep-text"><strong>Dato del Rol B:</strong> Las ventas de Sunset Drops caen
+                            <code>−60% en 5 años</code>
+                        </div>
+                    </div>
+                    <div class="fstep">
+                        <div class="fstep-num g">3</div>
+                        <div class="fstep-text"><strong>Conclusión lógica:</strong> Si el mercado SUBE y la marca BAJA →
+                            el problema es <strong>interno y de ejecución</strong>, no del mercado. Problema interno =
+                            tiene solución.</div>
+                    </div>
+                </div>
+                <div class="fbox-result g"><span class="fbox-result-label">Hipótesis confirmada</span><span
+                        class="fbox-result-val" style="color:var(--gr)">El problema es interno → Sí tiene
+                        solución</span></div>
+                <div class="explain-box"><strong>Para entenderlo fácil:</strong> Imagina que todos los restaurantes del
+                    barrio están llenos y ganando dinero. Si el tuyo está perdiendo clientes, el problema no es que a la
+                    gente no le guste comer afuera. El problema eres tú: tu menú, tu servicio o tu marketing. Eso se
+                    puede arreglar. Sunset Drops está exactamente en esa situación.</div>
+            </div>
+        </div>
+
+        <!-- PASO 3: VARIABLES CLAVE -->
+        <div class="s-tag reveal d3" style="margin-top:28px">Paso 3 — Las 3 variables más importantes</div>
+        <div class="g3c reveal d3" style="margin-top:10px">
+            <div class="card r">
+                <div class="c-label">Variable 1 · Causa raíz — Rol C</div>
+                <div class="c-title">Producto estancado</div>
+                <div class="c-body">Sin sabores nuevos en +3 años. Competidores innovan cada 6–12 meses. El 45% de
+                    ex-clientes ve la oferta poco atractiva. Azúcar: <strong style="color:var(--r)">30g/porción vs 20g
+                        del mercado</strong> (+50% más que la competencia).</div>
+            </div>
+            <div class="card r">
+                <div class="c-label">Variable 2 · Causa raíz — Rol A</div>
+                <div class="c-title">Marketing obsoleto</div>
+                <div class="c-body">Menos de 50K seguidores vs 200K+ competidores. Solo <strong
+                        style="color:var(--r)">5% de ingresos online</strong> (industria: 15%). Tráfico web bajó 25% en
+                    el último año. Brand recall: 35% → 20%.</div>
+            </div>
+            <div class="card y">
+                <div class="c-label">Variable 3 · Oportunidad — Rol D</div>
+                <div class="c-title">Capacidad instalada ociosa</div>
+                <div class="c-body">Planta al <strong style="color:var(--y)">60% de capacidad</strong> — puede absorber
+                    crecimiento sin CAPEX. Almacenamiento al 50%. Potencial de ahorro logístico 10–12% sin explotar.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ═══════════ FINANCIERO ═══════════ -->
+    <section id="financiero">
+        <div class="s-tag reveal">02 — Análisis Financiero · Paso 4: Cuantifica</div>
+        <h2 class="s-h reveal">Los números — explicados desde cero</h2>
+        <p class="s-p reveal">Cada número viene del enunciado. Haz clic en cada caja para ver la
+            fórmula, sus variables y el cálculo paso a paso.</p>
+
+        <!-- LOS $6M -->
+        <div class="s-tag reveal" style="margin-bottom:10px;color:var(--wm)">¿De dónde salen los $6M de inversión?</div>
+        <div class="cost-grid reveal d1">
+            <div class="cost-card">
+                <div class="cost-ico">📣</div>
+                <div class="cost-val">$3M</div>
+                <div class="cost-name">Campañas de marketing</div>
+                <div class="cost-desc">Publicidad digital, influencers y medios tradicionales. Meta: 50K → 200K
+                    seguidores, 0.5% → 1.5%+ engagement. <em style="color:var(--wm)">(Rol B, dato exacto)</em></div>
+            </div>
+            <div class="cost-card">
+                <div class="cost-ico">🍹</div>
+                <div class="cost-val">$3M</div>
+                <div class="cost-name">Desarrollo de producto</div>
+                <div class="cost-desc">Reformulación de sabores, Sunset Drops Light y Boost, nuevos sabores Sandía-Limón
+                    y Açaí Azul. <em style="color:var(--wm)">(Rol B + Rol C)</em></div>
+            </div>
+            <div class="cost-card">
+                <div class="cost-ico">♻️</div>
+                <div class="cost-val">$1M</div>
+                <div class="cost-name">Empaque sostenible</div>
+                <div class="cost-desc">Latas biodegradables. 73% de consumidores pagaría más por sostenibilidad. Genera
+                    +10–15% en ventas año 1. <em style="color:var(--wm)">(Rol B + Rol D)</em></div>
+            </div>
+        </div>
+
+        <div class="fbox reveal d2">
+            <div class="fbox-head" onclick="toggle(this)">
+                <div class="fbox-label"><span class="fbox-icon">🧮</span><span class="fbox-title">¿Por qué el caso dice
+                        $6M y no $7M? — Explicación completa</span><span class="fbox-badge">Haz clic</span></div>
+                <span class="fbox-chevron">▾</span>
+            </div>
+            <div class="fbox-body">
+                <div class="fbox-steps">
+                    <div class="fstep">
+                        <div class="fstep-num">1</div>
+                        <div class="fstep-text"><strong>Suma bruta:</strong> $3M marketing + $3M producto + $1M empaque
+                            = <code>$7M</code></div>
+                    </div>
+                    <div class="fstep">
+                        <div class="fstep-num">2</div>
+                        <div class="fstep-text"><strong>Consolidación del caso:</strong> El Rol B dice textualmente:
+                            <em>"Costo de revitalización estimado en $6 millones por año."</em>
+                        </div>
+                    </div>
+                    <div class="fstep g">
+                        <div class="fstep-num g">3</div>
+                        <div class="fstep-text"><strong>Por qué:</strong> El presupuesto de desarrollo de producto del
+                            Rol C ($3M) ya incluye parte del marketing inicial de lanzamiento. El Rol B consolida ambos
+                            en una cifra neta de $6M para la proyección financiera.</div>
+                    </div>
+                </div>
+                <div class="explain-box"><strong>Analogía:</strong> Es como remodelar un apartamento. Pagas al pintor
+                    ($3M marketing = nueva imagen), compras muebles nuevos ($3M producto = nuevo contenido), y pones
+                    ventanas eficientes ($1M sostenibilidad). El contratista te da un presupuesto total consolidado de
+                    $6M porque algunos trabajos se solapan.</div>
+            </div>
+        </div>
+
+        <!-- ESCENARIO A: VENDER -->
+        <div class="fbox r reveal d1" style="margin-top:24px">
+            <div class="fbox-head" onclick="toggle(this)">
+                <div class="fbox-label"><span class="fbox-icon">❌</span><span class="fbox-title">Escenario A — Vender la
+                        marca hoy</span><span class="fbox-badge" style="background:var(--rd);color:var(--r)">La opción
+                        que NO recomendamos</span></div>
+                <span class="fbox-chevron">▾</span>
+            </div>
+            <div class="fbox-body">
+                <div class="fbox-steps">
+                    <div class="fstep r">
+                        <div class="fstep-num r">D</div>
+                        <div class="fstep-text"><strong>¿Qué es el EV/Revenue?</strong> Enterprise Value sobre Revenue.
+                            Mide cuántos años de ingresos estás pagando por una empresa. Es el múltiplo estándar para
+                            valorar marcas de consumo.</div>
+                    </div>
+                    <div class="fstep r">
+                        <div class="fstep-num r">F</div>
+                        <div class="fstep-text"><strong>Fórmula:</strong>
+                            <code>Múltiplo = Precio de venta ÷ Ingresos anuales</code>
+                        </div>
+                    </div>
+                    <div class="fstep r">
+                        <div class="fstep-num r">1</div>
+                        <div class="fstep-text"><strong>Precio de venta (dato del caso):</strong> <code>$20M</code> (Rol
+                            B: "Valor de mercado actual de la marca")</div>
+                    </div>
+                    <div class="fstep r">
+                        <div class="fstep-num r">2</div>
+                        <div class="fstep-text"><strong>Ingresos anuales actuales:</strong> <code>$20M</code> (Rol B)
+                        </div>
+                    </div>
+                    <div class="fstep r">
+                        <div class="fstep-num r">3</div>
+                        <div class="fstep-text"><strong>Cálculo:</strong> <code>$20M ÷ $20M = 1×</code> — Las marcas
+                            saludables en mercados crecientes se venden a 3–5×. Vender a 1× es precio de liquidación.
+                        </div>
+                    </div>
+                </div>
+                <div class="fbox-result r"><span class="fbox-result-label">Resultado del escenario A</span><span
+                        class="fbox-result-val" style="color:var(--r)">$20M · Múltiplo 1× · Precio de liquidación</span>
+                </div>
+                <div class="explain-box"><strong>Analogía:</strong> Es como vender tu celular (que funciona
+                    perfectamente) al precio de solo las baterías. El comprador se lleva la planta, la red de
+                    distribución al 75% del mercado, y la marca — todo por el mínimo posible. Estamos regalando el
+                    upside al comprador.</div>
+            </div>
+        </div>
+
+        <!-- ESCENARIO B: SIN ACCIÓN -->
+        <div class="fbox r reveal d2">
+            <div class="fbox-head" onclick="toggle(this)">
+                <div class="fbox-label"><span class="fbox-icon">⚠️</span><span class="fbox-title">Escenario B — No hacer
+                        nada (statu quo)</span><span class="fbox-badge" style="background:var(--rd);color:var(--r)">La
+                        peor opción</span></div>
+                <span class="fbox-chevron">▾</span>
+            </div>
+            <div class="fbox-body">
+                <div class="fbox-steps">
+                    <div class="fstep r">
+                        <div class="fstep-num r">D</div>
+                        <div class="fstep-text"><strong>¿Qué es el margen operativo?</strong> Es lo que le queda a la
+                            empresa después de pagar todos sus costos. Si es negativo, la empresa pierde dinero.</div>
+                    </div>
+                    <div class="fstep r">
+                        <div class="fstep-num r">F</div>
+                        <div class="fstep-text"><strong>Fórmula:</strong>
+                            <code>Margen operativo = Ingresos − Costos fijos</code>
+                        </div>
+                    </div>
+                    <div class="fstep r">
+                        <div class="fstep-num r">1</div>
+                        <div class="fstep-text"><strong>Proyección ingresos sin acción (Rol B):</strong> Caen a
+                            <code>$15M en 2 años</code>
+                        </div>
+                    </div>
+                    <div class="fstep r">
+                        <div class="fstep-num r">2</div>
+                        <div class="fstep-text"><strong>Costos fijos actuales (Rol B):</strong> Producción
+                            <code>$10M</code> + Marketing <code>$5M</code> + Distribución <code>$3M</code> =
+                            <code>$18M/año</code>
+                        </div>
+                    </div>
+                    <div class="fstep r">
+                        <div class="fstep-num r">3</div>
+                        <div class="fstep-text"><strong>Cálculo:</strong> <code>$15M − $18M = −$3M/año</code> — La
+                            empresa entra en pérdida operativa.</div>
+                    </div>
+                </div>
+                <div class="fbox-result r"><span class="fbox-result-label">Resultado del escenario B</span><span
+                        class="fbox-result-val" style="color:var(--r)">−$3M/año de pérdida operativa · Valor cae bajo
+                        $20M</span></div>
+                <div class="explain-box"><strong>Analogía:</strong> Si tu cafetería vende $15 al día pero paga $18 de
+                    arriendo, pierdes $3 diarios. No es que ganes poco — ya estás en rojo. Sin cambios, la quiebra es
+                    matemática. Esta opción hace que incluso vender a $20M (mala opción) sea MEJOR que no hacer nada.
+                </div>
+            </div>
+        </div>
+
+        <!-- ESCENARIO C: REVITALIZACIÓN -->
+        <div class="fbox g reveal d3">
+            <div class="fbox-head" onclick="toggle(this)">
+                <div class="fbox-label"><span class="fbox-icon">✅</span><span class="fbox-title">Escenario C —
+                        Revitalización (nuestra recomendación)</span><span class="fbox-badge"
+                        style="background:var(--grd);color:var(--gr)">Fórmula compuesta + ROI</span></div>
+                <span class="fbox-chevron">▾</span>
+            </div>
+            <div class="fbox-body">
+                <div class="fbox-steps">
+                    <div class="fstep g">
+                        <div class="fstep-num g">D</div>
+                        <div class="fstep-text"><strong>¿Qué es la CAGR (crecimiento compuesto)?</strong> Es la tasa a
+                            la que algo crece cada año, donde el crecimiento se acumula sobre lo ya crecido. Como el
+                            interés compuesto del banco.</div>
+                    </div>
+                    <div class="fstep g">
+                        <div class="fstep-num g">F</div>
+                        <div class="fstep-text"><strong>Fórmula:</strong>
+                            <code>Año N = Año base × (1 + tasa)^(N−1)</code><br>Donde: Año base = $28M · Tasa = 12% =
+                            0.12 · ^ = potencia (multiplicar por sí mismo N veces)
+                        </div>
+                    </div>
+                    <div class="fstep g">
+                        <div class="fstep-num g">1</div>
+                        <div class="fstep-text">Año 1: <code>$28M</code> (dato directo del Rol B)</div>
+                    </div>
+                    <div class="fstep g">
+                        <div class="fstep-num g">2</div>
+                        <div class="fstep-text">Año 2: <code>$28M × 1.12¹ = $28M × 1.12 = $31.4M</code></div>
+                    </div>
+                    <div class="fstep g">
+                        <div class="fstep-num g">3</div>
+                        <div class="fstep-text">Año 3: <code>$28M × 1.12² = $28M × 1.12 × 1.12 = $35.1M</code></div>
+                    </div>
+                    <div class="fstep g">
+                        <div class="fstep-num g">4</div>
+                        <div class="fstep-text">Año 4: <code>$28M × 1.12³ = $39.3M</code> · Año 5:
+                            <code>$28M × 1.12⁴ = $44.1M</code>
+                        </div>
+                    </div>
+                    <div class="fstep g">
+                        <div class="fstep-num g">5</div>
+                        <div class="fstep-text"><strong>Total acumulado 5 años:</strong>
+                            <code>$28 + $31.4 + $35.1 + $39.3 + $44.1 = $177.9M</code>
+                        </div>
+                    </div>
+                    <div class="fstep g">
+                        <div class="fstep-num g">ROI</div>
+                        <div class="fstep-text"><strong>ROI = Ganancias ÷ Inversión:</strong> Ingresos incrementales 3
+                            años: <code>($28−$20)+($31.4−$20)+($35.1−$20) = $34.5M</code> ÷ Inversión acumulada:
+                            <code>$6M × 3 = $18M</code> = <strong style="color:var(--gr)">1.9× — por cada $1 invertido,
+                                recuperas $1.90</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="fbox-result g"><span class="fbox-result-label">Resultado del escenario C</span><span
+                        class="fbox-result-val" style="color:var(--gr)">$177.9M acumulados · ROI 1.9× · Break-even Año
+                        3</span></div>
+                <div class="explain-box"><strong>¿Por qué crecimiento compuesto y no sumar 12% siempre al mismo
+                        número?</strong> Porque el 12% del Año 2 se calcula sobre los $31.4M que ya creciste en el Año
+                    1, no sobre los $28M iniciales. Cada año creces sobre lo que ya creciste — igual que el interés
+                    bancario. Por eso la curva sube más rápido al final.</div>
+            </div>
+        </div>
+
+        <!-- CALCULADORA INTERACTIVA -->
+        <div class="calc reveal d4">
+            <div class="calc-title">Calculadora de proyección — Escenario C</div>
+            <div class="calc-grid">
+                <div class="calc-field">
+                    <div class="calc-lbl">Ingresos Año 1 <span>(base del Rol B: $28M)</span></div>
+                    <div class="calc-row-inp"><input class="inp" id="c-base" type="number" value="28" min="1" max="200"
+                            oninput="calcC()"><span class="inp-unit">M USD</span></div>
+                </div>
+                <div class="calc-field">
+                    <div class="calc-lbl">Tasa de crecimiento anual <span>(Rol B: 12%)</span></div>
+                    <div class="calc-row-inp"><input class="inp" id="c-rate" type="number" value="12" min="0" max="50"
+                            oninput="calcC()"><span class="inp-unit">%/año</span></div>
+                </div>
+                <div class="calc-field">
+                    <div class="calc-lbl">Inversión anual <span>(Rol B: $6M)</span></div>
+                    <div class="calc-row-inp"><input class="inp" id="c-inv" type="number" value="6" min="1" max="50"
+                            oninput="calcC()"><span class="inp-unit">M USD</span></div>
+                </div>
+                <div class="calc-field">
+                    <div class="calc-lbl">Costos fijos anuales <span>(Rol B: $18M)</span></div>
+                    <div class="calc-row-inp"><input class="inp" id="c-cost" type="number" value="18" min="1" max="100"
+                            oninput="calcC()"><span class="inp-unit">M USD</span></div>
+                </div>
+            </div>
+            <div id="c-out" class="calc-out g">
+                <span class="calc-out-label">Ingresos acumulados 5 años</span>
+                <span class="calc-out-val" id="c-val">$177.9M</span>
+            </div>
+            <div class="calc-note" id="c-note">Año 1: $28M · Año 2: $31.4M · Año 3: $35.1M · Año 4: $39.3M · Año 5:
+                $44.1M · ROI 3 años: 1.9× · Margen Op. Año 3: $11.1M</div>
+        </div>
+
+        <!-- AHORROS -->
+        <div class="fbox reveal d1" style="margin-top:4px">
+            <div class="fbox-head" onclick="toggle(this)">
+                <div class="fbox-label"><span class="fbox-icon">💰</span><span class="fbox-title">Ahorros en cadena de
+                        suministro — reducen el riesgo de inversión</span><span class="fbox-badge">Rol D</span></div>
+                <span class="fbox-chevron">▾</span>
+            </div>
+            <div class="fbox-body">
+                <div class="fbox-steps">
+                    <div class="fstep g">
+                        <div class="fstep-num g">1</div>
+                        <div class="fstep-text"><strong>Ahorro logístico:</strong>
+                            <code>$3M (distribución) × 10% = $300K/año</code> (Rol D: "estrategias logísticas eficientes
+                            podrían reducir costos en 10%")
+                        </div>
+                    </div>
+                    <div class="fstep g">
+                        <div class="fstep-num g">2</div>
+                        <div class="fstep-text"><strong>Negociación con proveedores:</strong> Costos de materias primas
+                            ≈ 40% de producción → <code>$10M × 40% × 11% ≈ $440K/año</code> (Rol D: "reducir costos de
+                            materias primas entre 10-12%")</div>
+                    </div>
+                    <div class="fstep g">
+                        <div class="fstep-num g">3</div>
+                        <div class="fstep-text"><strong>Upside sostenibilidad (Rol A + D):</strong> Marcas sostenibles
+                            vieron +10–15% en ventas año 1 → <code>$28M × 10% = $2.8M incremental</code> vs costo de $1M
+                            de empaque → <strong>ROI 2.8×</strong></div>
+                    </div>
+                </div>
+                <div class="fbox-result g"><span class="fbox-result-label">Ahorro total supply chain/año</span><span
+                        class="fbox-result-val" style="color:var(--gr)">~$740K–$1M/año como colchón financiero</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRÁFICA -->
+        <div class="chart-wrap reveal d2">
+            <div class="chart-top">
+                <div class="chart-title">Ingresos proyectados — tres escenarios (USD millones)</div>
+                <div class="chart-legend">
+                    <div class="leg">
+                        <div class="leg-dot" style="background:rgba(240,235,224,.22)"></div>Histórico 2019–2023
+                    </div>
+                    <div class="leg">
+                        <div class="leg-dot" style="background:var(--gr)"></div>Revitalización (+12%/año)
+                    </div>
+                    <div class="leg">
+                        <div class="leg-dot" style="background:var(--r)"></div>Sin acción
+                    </div>
+                </div>
+            </div>
+            <div class="bars" id="barChart"></div>
+        </div>
+
+        <!-- TABLA COMPARATIVA -->
+        <div class="reveal d3">
+            <table class="cmp">
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Vender ($20M)</th>
+                        <th>Sin acción</th>
+                        <th>Revitalizar ✓</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="rl">Ingresos totales 5 años</td>
+                        <td class="cl">$20M (pago único)</td>
+                        <td class="cl">~$85M (en pérdida)</td>
+                        <td class="cw">$177.9M acumulado</td>
+                    </tr>
+                    <tr>
+                        <td class="rl">Margen operativo año 3</td>
+                        <td class="cl">$0 (vendida)</td>
+                        <td class="cl">−$3M pérdida</td>
+                        <td class="cw">+$11.1M positivo</td>
+                    </tr>
+                    <tr>
+                        <td class="rl">CAPEX en planta</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td class="cw">$0 (planta al 60%)</td>
+                    </tr>
+                    <tr>
+                        <td class="rl">Múltiplo EV/Revenue</td>
+                        <td class="cl">1× (liquidación)</td>
+                        <td class="cl">↓ menos de 1×</td>
+                        <td class="cw">3–5× en año 5</td>
+                    </tr>
+                    <tr>
+                        <td class="rl">ROI a 3 años</td>
+                        <td class="cl">No aplica</td>
+                        <td class="cl">Negativo</td>
+                        <td class="cw">1.9× ($34.5M/$18M)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ESCENARIOS VISUALES -->
+        <div class="scene-row reveal d4">
+            <div class="scene bad">
+                <div class="scene-tag">Opción A — Vender</div>
+                <div class="scene-val">$20M</div>
+                <div class="scene-desc">Pago único. Múltiplo 1×. Entregamos el upside al comprador. Precio de
+                    liquidación.</div>
+            </div>
+            <div class="scene mid">
+                <div class="scene-tag">Opción B — Sin acción</div>
+                <div class="scene-val" style="color:var(--r)">−$3M/año</div>
+                <div class="scene-desc">Pérdida operativa en año 2. Valor de la marca cae bajo $20M. La peor opción.
+                </div>
+            </div>
+            <div class="scene win">
+                <div class="scene-badge">RECOMENDADO</div>
+                <div class="scene-tag">Opción C — Revitalizar</div>
+                <div class="scene-val">$177.9M</div>
+                <div class="scene-desc">Ingresos acumulados 5 años. ROI 1.9×. Break-even año 3. Sin CAPEX en planta.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ═══════════ ESTRATEGIA ═══════════ -->
+    <section id="estrategia">
+        <div class="s-tag reveal">03 — Plan estratégico · 4 pilares + diferenciador tech</div>
+        <h2 class="s-h reveal">Cómo revitalizamos en 18 meses</h2>
+        <p class="s-p reveal">Cada pilar responde directamente a un rol del caso. El quinto pilar es el posible aporte
+            como
+            Tech — el que ningún otro rol aporta.</p>
+
+        <div class="pillar-grid">
+            <div class="pillar reveal d1">
+                <div class="pillar-num">01</div>
+                <div>
+                    <div class="pillar-t">Reformulación de producto · Rol C</div>
+                    <div class="pillar-b">Reducir azúcar 30% (30g → 21g, cerca del promedio de 20g). Lanzar Sunset Drops
+                        Light y Boost. Nuevos sabores: Sandía-Limón y Açaí Azul (sugeridos por consumidores en el caso).
+                        Mantener Mango-Pasión y Piña-Coco (feedback positivo).<br><br><span class="tag tag-y">$3M
+                            inversión</span><span class="tag tag-g">Sostenible</span></div>
+                </div>
+            </div>
+            <div class="pillar reveal d2">
+                <div class="pillar-num">02</div>
+                <div>
+                    <div class="pillar-t">Relanzamiento digital · Rol A</div>
+                    <div class="pillar-b">Campaña influencers + contenido nativo TikTok/Instagram. Meta: 50K → 200K
+                        seguidores en 12 meses. Engagement: 0.5% → 1.5%+. Ventas online: 5% → 15% de
+                        ingresos.<br><br><span class="tag tag-y">$3M marketing</span><span class="tag tag-r">Redes
+                            sociales</span></div>
+                </div>
+            </div>
+            <div class="pillar reveal d3">
+                <div class="pillar-num">03</div>
+                <div>
+                    <div class="pillar-t">Optimización supply chain · Rol D</div>
+                    <div class="pillar-b">Migrar de 2 a 6 proveedores sostenibles. Reducir costos logísticos 10%
+                        ($300K/año). Bajar defectos 3% → 1% estándar industria. Aprovechar 40% capacidad ociosa de
+                        planta sin CAPEX.<br><br><span class="tag tag-g">−10% logística</span><span
+                            class="tag tag-y">Sin CAPEX</span></div>
+                </div>
+            </div>
+            <div class="pillar reveal d4" style="border-color:rgba(74,158,255,.2)">
+                <div class="pillar-num" style="color:rgba(74,158,255,.2)">04+</div>
+                <div>
+                    <div class="pillar-t" style="color:var(--b)">Tecnología como motor</div>
+                    <div class="pillar-b">IA para predecir sabores (NLP en reseñas). Dashboard operativo en tiempo real.
+                        IoT en planta (baja defectos sin maquinaria nueva).
+                        App de fidelización con datos first-party.<br><br><span class="tag tag-b">IA + Datos</span><span
+                            class="tag tag-b">E-commerce</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-grid reveal d2">
+            <div class="tech-card">
+                <div class="tech-t">IA para innovación de sabores</div>
+                <div class="tech-b">ML entrenado con reseñas de consumidores (NLP), tendencias de búsqueda y ventas.
+                    Predice aceptación antes de lanzar. Reduce riesgo de innovación ~40%.</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-t">Dashboard en tiempo real</div>
+                <div class="tech-b">Analytics centralizado: ventas por canal, inventario, engagement y KPIs de
+                    proveedores. Permite reaccionar en días, no en trimestres. Responde al problema del Rol D.</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-t">App de fidelización + datos first-party</div>
+                <div class="tech-b">Gamificación para público joven. Genera datos propios del consumidor, independiente
+                    de cookies de terceros. Palanca directa para pasar del 5% al 15% de ventas online.</div>
+            </div>
+        </div>
+
+        <div class="tl reveal d3">
+            <div class="tl-item">
+                <div class="tl-yr">Meses 1–3 · Cimientos</div>
+                <div class="tl-t">Datos, producto y operación</div>
+                <div class="tl-b">Piloto de reformulación con panel de consumidores. Auditoría de proveedores
+                    sostenibles. Dashboard de analytics implementado. Sin lanzamientos públicos — primero se arregla lo
+                    interno.</div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-yr">Meses 4–9 · Relanzamiento</div>
+                <div class="tl-t">Producto y marca al mercado</div>
+                <div class="tl-b">Lanzamiento de Sunset Drops Light y Boost. Campaña de influencers activa. Activación
+                    del canal e-commerce. Primeras métricas de engagement y ventas online.</div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-yr">Meses 10–18 · Escala</div>
+                <div class="tl-t">Consolidación y crecimiento</div>
+                <div class="tl-b">Expansión aprovechando el 40% de capacidad ociosa de planta. Optimización logística
+                    con rutas nuevas. Revisión de KPIs vs proyección del Rol B.</div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ═══════════ RIESGOS ═══════════ -->
+    <section>
+        <div class="s-tag o reveal">04 — Gestión de riesgos · La guía pide: riesgos y cómo los mitigas</div>
+        <h2 class="s-h reveal">Anticipamos las preguntas del panel</h2>
+        <p class="s-p reveal">Todo plan tiene riesgos. Estos son los cuatro más probables, con su nivel de exposición y
+            respuesta concreta basada en datos del caso.</p>
+
+        <div class="risk reveal d1">
+            <div><span class="tag tag-r" style="margin-bottom:5px;display:block">Probabilidad alta</span>
+                <div class="risk-n">Las proyecciones del 12% no se cumplen</div>
+            </div>
+            <div>
+                <div style="font-size:.66rem;color:var(--wm);margin-bottom:5px">Nivel de exposición</div>
+                <div class="rbar">
+                    <div class="rfill h" style="width:65%"></div>
+                </div>
+            </div>
+            <div class="risk-m">Incluso al 6%/año (50% del objetivo), los ingresos acumulados a 5 años superan $140M —
+                7× el precio de venta de $20M. El piso siempre supera la venta.</div>
+        </div>
+        <div class="risk reveal d2">
+            <div><span class="tag tag-o" style="margin-bottom:5px;display:block">Probabilidad media</span>
+                <div class="risk-n">Rechazo al producto reformulado</div>
+            </div>
+            <div>
+                <div style="font-size:.66rem;color:var(--wm);margin-bottom:5px">Nivel de exposición</div>
+                <div class="rbar">
+                    <div class="rfill m" style="width:45%"></div>
+                </div>
+            </div>
+            <div class="risk-m">Mango-Pasión y Piña-Coco se mantienen sin cambios (tienen feedback positivo). Solo se
+                reformulan los criticados. Piloto con consumidores antes del lanzamiento masivo.</div>
+        </div>
+        <div class="risk reveal d3">
+            <div><span class="tag tag-o" style="margin-bottom:5px;display:block">Probabilidad media</span>
+                <div class="risk-n">Los $6M de inversión escalan</div>
+            </div>
+            <div>
+                <div style="font-size:.66rem;color:var(--wm);margin-bottom:5px">Nivel de exposición</div>
+                <div class="rbar">
+                    <div class="rfill m" style="width:40%"></div>
+                </div>
+            </div>
+            <div class="risk-m">Ahorros en supply chain (~$1M/año) actúan como colchón. La planta al 60% elimina el
+                CAPEX — el mayor costo en cualquier turnaround de FMCG.</div>
+        </div>
+        <div class="risk reveal d4">
+            <div><span class="tag tag-g" style="margin-bottom:5px;display:block">Probabilidad baja</span>
+                <div class="risk-n">Competidores lanzan antes</div>
+            </div>
+            <div>
+                <div style="font-size:.66rem;color:var(--wm);margin-bottom:5px">Nivel de exposición</div>
+                <div class="rbar">
+                    <div class="rfill l" style="width:25%"></div>
+                </div>
+            </div>
+            <div class="risk-m">Sunset Drops tiene ventaja de time-to-market real: la planta ya existe y opera. Un
+                competidor nuevo necesitaría construir toda esa infraestructura. 75% de cobertura ya ganada.</div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ═══════════ RECOMENDACIÓN ═══════════ -->
+    <section id="recomendacion">
+        <div class="s-tag g reveal">05 — Recomendación final · Paso 5: Recomienda y propone</div>
+        <h2 class="s-h reveal">Nuestra decisión como equipo</h2>
+
+        <div class="rec reveal d1">
+            <div class="rec-t">REVITALIZAR Sunset Drops con estrategia tech-first</div>
+            <div class="rec-b">La alta dirección debe continuar invirtiendo. La venta a $20M captura solo el valor
+                deprimido — múltiplo EV/Revenue de 1×, precio de liquidación. Los activos instalados (planta al 60%, red
+                de distribución al 75% del mercado, brand equity residual) hacen que revitalizar sea financieramente
+                superior en cualquier escenario donde el crecimiento supere el 0%.</div>
+            <div class="rec-pts">
+                <div class="rec-pt"><strong>Por qué NO vender</strong>$20M = 1× ingresos actuales. Precio de
+                    liquidación. Regalamos el upside de recuperación al comprador. Es como vender la casa por el precio
+                    del terreno.</div>
+                <div class="rec-pt"><strong>Por qué SÍ revitalizar</strong>Break-even año 3. ROI 1.9× a 3 años. $177.9M
+                    acumulado a 5 años. Planta disponible sin CAPEX. Ahorros en supply chain como colchón.</div>
+                <div class="rec-pt"><strong>Inversión requerida</strong>$6M/año × 3 años = $18M total. Compensado por
+                    $1M/año de ahorros operativos y $2.8M de upside sostenibilidad en año 1.</div>
+                <div class="rec-pt"><strong>Diferenciador tech</strong>IA + datos + e-commerce convierte la
+                    revitalización en ventaja sostenible, no en rediseño cosmético. ~$500K del presupuesto ya asignado.
+                </div>
+            </div>
+        </div>
+
+        <!-- STAR -->
+        <div class="s-tag reveal" style="margin-bottom:12px">Metodología STAR — presentación oral de 15 minutos exactos
+        </div>
+
+    </section>
+
+    <footer>
+        <div>Business Case · <strong>Sunset Drops</strong> · GMT 2026</div>
+        <div>Mercado · Finanzas · Producto · Supply Chain · <strong>Tecnología</strong></div>
+    </footer>
+
+    <script>
+        /* ─── PROGRESS BAR ─── */
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            document.getElementById('progress').style.width = (window.scrollY / h * 100) + '%';
+        });
+
+        /* ─── SCROLL REVEAL ─── */
+        const obs = new IntersectionObserver(e => { e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('v'); obs.unobserve(x.target) } }) }, { threshold: .1 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        /* ─── TOGGLE FORMULA BOX ─── */
+        function toggle(head) {
+            const body = head.nextElementSibling;
+            const chev = head.querySelector('.fbox-chevron');
+            const badge = head.querySelector('.fbox-badge');
+            const isOpen = body.classList.contains('open');
+            body.classList.toggle('open');
+            chev.classList.toggle('open');
+            if (badge && badge.textContent.includes('Haz clic')) { badge.textContent = isOpen ? 'Haz clic' : 'Cerrar' }
+        }
+
+        /* ─── INTERACTIVE CALCULATOR ─── */
+        function calcC() {
+            const base = parseFloat(document.getElementById('c-base').value) || 28;
+            const rate = (parseFloat(document.getElementById('c-rate').value) || 12) / 100;
+            const inv = parseFloat(document.getElementById('c-inv').value) || 6;
+            const cost = parseFloat(document.getElementById('c-cost').value) || 18;
+
+            let total = 0; const years = [];
+            for (let i = 0; i < 5; i++) {
+                const yr = base * Math.pow(1 + rate, i);
+                years.push(yr); total += yr;
+            }
+            document.getElementById('c-val').textContent = '$' + total.toFixed(1) + 'M';
+
+            const totalCost = (cost + inv) * 3;
+            const incr3 = (years[0] - 20) + (years[1] - 20) + (years[2] - 20);
+            const roi = (incr3 / totalCost * 3).toFixed(2);
+            const margin3 = years[2] - (cost + inv);
+            const bep = margin3 > 0 ? 'Sí (margen positivo en Año 3)' : 'Aún en recuperación en Año 3';
+
+            document.getElementById('c-note').textContent =
+                `Año 1: $${years[0].toFixed(1)}M · Año 2: $${years[1].toFixed(1)}M · Año 3: $${years[2].toFixed(1)}M · Año 4: $${years[3].toFixed(1)}M · Año 5: $${years[4].toFixed(1)}M · Margen Op. Año 3: $${margin3.toFixed(1)}M · Break-even: ${bep}`;
+
+            const out = document.getElementById('c-out');
+            out.className = 'calc-out ' + (total > 20 ? 'g' : 'r');
+        }
+        calcC();
+
+        /* ─── BAR CHART ─── */
+        const chartData = [
+            { l: '2019', v: 50, t: 'h' }, { l: '2020', v: 45, t: 'h' }, { l: '2021', v: 38, t: 'h' }, { l: '2022', v: 27, t: 'h' }, { l: '2023', v: 20, t: 'h' },
+            { l: 'Año 1', v: 28, t: 'r' }, { l: 'Año 2', v: 31.4, t: 'r' }, { l: 'Año 3', v: 35.1, t: 'r' }, { l: 'Año 4', v: 39.3, t: 'r' }, { l: 'Año 5', v: 44.1, t: 'r' },
+            { l: 'Sin acción', v: 15, t: 's' }
+        ];
+        const COLS = { h: 'rgba(240,235,224,.2)', r: '#2ECC71', s: '#E84040' };
+        const VCOLS = { h: 'rgba(240,235,224,.55)', r: '#2ECC71', s: '#E84040' };
+        const chart = document.getElementById('barChart');
+        const MAX = 50;
+        chartData.forEach(d => {
+            const pct = (d.v / MAX) * 100;
+            const g = document.createElement('div'); g.className = 'bg';
+            g.innerHTML = `<div class="bv" style="color:${VCOLS[d.t]}">$${d.v.toFixed(0)}M</div><div class="b" style="height:${pct}%;background:${COLS[d.t]}"></div><div class="bl">${d.l}</div>`;
+            chart.appendChild(g);
+        });
+        setTimeout(() => {
+            chart.querySelectorAll('.b').forEach((b, i) => {
+                const h = b.style.height; b.style.height = '0'; b.style.transition = `height .5s ${i * .055}s ease`;
+                setTimeout(() => { b.style.height = h }, 80);
+            });
+        }, 700);
+    </script>
+</body>
+
+</html>
